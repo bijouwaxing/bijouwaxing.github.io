@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4dj7s9pXYK3qkr6sT9J90GeGeR7MizgBkEpYm4YHErM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비쥬왁싱 손님 시안</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<style>
+/* 레퍼런스 20곳에서 뽑은 원칙 (2026-12-03)
+   1 첫 화면은 사진이 주인공. 글은 짧게 (이솝·설화수·코스·마뗑킴)
+   2 내용을 카드 상자에 가두지 않음. 여백과 가는 선으로만 나눔 (셀린느·누데이크·에르메스)
+   3 포인트색은 한두 곳에만 (탬버린즈·메종키츠네·아더에러) → 핑크는 로고 W, 현재 메뉴, 수강 신청 버튼만
+   4 글씨 크기 단계는 적게, 차이는 크게 / 글자 간격은 한 값으로 통일
+   5 사진은 격자로 크게 (셀린느), 길이 둘이면 반반 (코스)
+   여백: 8 16 24 32 48 96(모바일 64) 만 사용 */
+:root{color-scheme:light;--bg:#FFFFFF;--gray:#FFFFFF;--ink:#121010;--sub:#5B5A57;--char:#2E2E33;--pink:#F4619A;--chip:var(--pink);--line:#E3E3E8;
+ --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--sec:96px;--gut:40px;--top:72px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--top)}
+body{margin:0;padding-bottom:72px;background:var(--bg);color:var(--ink);font:300 16px/1.75 'Noto Sans KR',sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
+.sec{padding:var(--sec) 0}
+.sec.g{background:var(--gray)}
+.sec+.sec{border-top:1px solid var(--line)}
+.eye{display:block;margin-bottom:var(--s2);font-size:14px;font-weight:500;color:var(--pink)}
+h1,h2,h3,.name,.big{font-family:'Noto Serif KR',serif;font-weight:500;margin:0;line-height:1.4}
+h2{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,42px);line-height:1.35;letter-spacing:-.03em}
+h2 .num{display:inline-block;margin-right:4px;font:300 1.9em/0.8 Montserrat,sans-serif;color:var(--pink);vertical-align:-.08em;letter-spacing:0;opacity:0;transform:translateY(.3em);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.ttl.on h2 .num{opacity:1;transform:none}
+.sns{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s4)}
+.sns a{display:inline-flex;align-items:center;gap:var(--s1);height:44px;padding:0 var(--s3);border:1px solid var(--ink);border-radius:4px;font-size:15px;transition:background-color .2s,color .2s,border-color .2s}
+.sns a:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+
+.team{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5);align-items:center;margin-top:var(--sec);padding-top:var(--sec);border-top:1px solid var(--line)}
+.team figure{background:#141313;border-radius:4px;overflow:hidden}
+.team h3{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,28px)}
+.tsub{margin:var(--s1) 0 0;color:var(--sub)}
+.tpt{list-style:none;margin:var(--s4) 0 0;padding:0;border-top:1px solid var(--ink)}
+.tpt li{padding:var(--s2) 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)}
+.tpt b{display:block;font-size:17px;font-weight:500;color:var(--ink)}
+
+/* 4가지 이유: 칸마다 그림처럼 보이는 요소 */
+.addon{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1);margin:var(--s3) 0 0}
+.addon .base{padding:var(--s1) var(--s2);border-radius:4px;background:var(--ink);color:#fff;font-size:15px}
+.addon .pl{color:var(--pink);font:400 24px/1 Montserrat,sans-serif}
+.addon .t{padding:var(--s1) var(--s2);border:1px solid var(--pink);border-radius:4px;background:#fff;color:var(--pink);font-size:15px;font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.w.on .addon .t{opacity:1;transform:none}
+.w.on .addon .t:nth-of-type(3){transition-delay:.15s}.w.on .addon .t:nth-of-type(4){transition-delay:.3s}.w.on .addon .t:nth-of-type(5){transition-delay:.45s}.w.on .addon .t:nth-of-type(6){transition-delay:.6s}
+.note{font-size:14px!important}
+.flowx{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1);margin-top:var(--s2)}
+.flowx span{padding:var(--s1) var(--s2);border-radius:4px;background:#fff;border:1px solid var(--line);font-size:15px;font-weight:500}
+.flowx span.pk{background:var(--pink);color:#fff}
+.flowx i{width:16px;height:1px;background:var(--ink)}
+.chk{list-style:none;margin:var(--s2) 0 0;padding:0}
+.chk li{display:flex;align-items:center;gap:var(--s2);padding:var(--s1) 0;font-size:16px;font-weight:500}
+.chk li:before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#fff center/14px no-repeat;transition:background-color .3s,border-color .3s}
+.w.on .chk li:before{border-color:var(--pink);background-color:var(--pink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+.w.on .chk li:nth-child(2):before{transition-delay:.2s}.w.on .chk li:nth-child(3):before{transition-delay:.4s}.w.on .chk li:nth-child(4):before{transition-delay:.6s}.w.on .chk li:nth-child(5):before{transition-delay:.8s}
+.open{display:inline-block;margin-top:var(--s2);padding:var(--s1) var(--s3);border-radius:4px;background:var(--ink);color:#fff;font:400 15px Montserrat,sans-serif;letter-spacing:.2em;opacity:0;transition:opacity .5s 1.1s}
+.w.on .open{opacity:1}
+.after{margin:var(--s2) 0 0!important;font-size:16px!important;font-weight:500;color:var(--pink)!important}
+.tl{margin:var(--s3) 0 var(--s2)}
+.tl .bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.tl .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ink) 0 70%,var(--pink) 70%);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.w.on .tl .bar span{width:100%}
+.tl ol{list-style:none;margin:var(--s1) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);font-size:15px;font-weight:500}
+.tl li.pk{color:var(--pink);text-align:right}
+.tl li:nth-child(2){text-align:center}.tl li:nth-child(3){text-align:center}
+
+.win{margin:var(--s2) 0;padding:var(--s3);border-left:3px solid var(--pink);background:#fff}
+.win small{display:block;font-size:14px;color:var(--sub)}
+.win b{display:block;margin-top:4px;font-size:clamp(30px,3vw,40px);font-weight:700;line-height:1.2;color:var(--pink);letter-spacing:-.03em}
+.hit{margin-bottom:var(--s5);padding-bottom:var(--s5);border-bottom:1px solid rgba(255,255,255,.14)}
+.hk2{margin:0;font-size:18px;color:#C4C4CC}
+.big1{margin:var(--s1) 0 0;font-size:clamp(56px,9vw,120px);font-weight:700;line-height:1.1;letter-spacing:-.04em}
+.big1 b{font-weight:700;color:var(--pink)}
+.kw{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1)}
+.kw li{padding:var(--s1) var(--s2);border:1px solid rgba(255,255,255,.3);border-radius:4px;font-size:15px}
+.kw li{transition:background-color .3s,border-color .3s}
+.kw li.hit1{background:var(--pink);border-color:var(--pink)}
+.kw li.hit1:after{color:#fff}
+.kw li:after{content:"1위";margin-left:var(--s1);color:var(--pink);font-weight:700}
+
+.sbox{display:flex;align-items:center;gap:var(--s1);height:52px;margin-top:var(--s2);padding:0 6px 0 var(--s2);border:2px solid var(--ink);border-radius:999px;background:#fff;max-width:420px}
+.sbox .q{font-size:16px;font-weight:400;color:var(--ink);white-space:nowrap}
+.sbox .cur{width:1px;height:20px;background:var(--ink);animation:blink 1s steps(1) infinite}
+.sbox .sb{margin-left:auto;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink)}
+@keyframes blink{50%{opacity:0}}
+.sbox2{margin:var(--s2) 0 var(--s2);border-color:#fff}
+
+.plus{display:inline-grid;place-items:center;width:1.1em;height:1.1em;margin-left:3px;border-radius:50%;background:var(--pink);color:#fff;font:400 .95em/1 Montserrat,sans-serif;vertical-align:.3em}
+h3{font-size:22px}
+.ttl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:end;margin-bottom:var(--s5)}
+.ttl p{margin:0;color:var(--sub);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 var(--s4);border:1px solid var(--pink);border-radius:4px;font-size:16px;font-weight:400;color:var(--pink)}
+.btn.f{background:var(--ink);color:#fff}
+.btn.p{background:var(--pink);border-color:var(--pink);color:#fff}
+.dash{list-style:none;margin:0;padding:0}
+.dash li{position:relative;padding:4px 0 4px var(--s3);font-size:15px}
+.dash li:before{content:"";position:absolute;left:0;top:17px;width:10px;height:1px;background:var(--ink)}
+
+/* 상단 메뉴 */
+.top{position:fixed;inset:0 0 auto;z-index:9;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;justify-content:space-between;align-items:center;height:var(--top)}
+.logo{font:300 17px Montserrat,sans-serif;letter-spacing:.3em;white-space:nowrap}.logo b{font-weight:300;color:var(--pink)}
+.gnb{display:flex;gap:28px;font-size:15px;font-weight:400}
+.gnb a{position:relative;padding:var(--s1) 0;white-space:nowrap}
+.gnb a:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--pink);transform:scaleX(0);transition:transform .25s}
+.gnb a.kick{color:var(--pink)}.gnb a.cur:after{transform:scaleX(1)}
+.top .ask{height:40px;display:inline-flex;align-items:center;padding:0 var(--s3);border:1px solid var(--pink);color:var(--pink);border-radius:4px;font-size:14px;font-weight:400;white-space:nowrap}
+
+/* 첫 화면: 시술 사진 위에 큰 문구 */
+.hero{position:relative;min-height:calc(100vh - 72px);padding-top:var(--top);display:flex;align-items:center;overflow:hidden;color:#fff;background:#1f1d1c}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;animation:kb 14s ease-out both}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,18,.82) 0%,rgba(20,18,18,.55) 45%,rgba(20,18,18,.1) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:var(--s5);padding-bottom:var(--s5)}
+.who{margin:0 0 var(--s3);font-size:15px;color:rgba(255,255,255,.75)}
+.who b{font-weight:500;color:#fff}
+.hero h1{font-size:clamp(40px,5.6vw,80px);line-height:1.25}
+.hero h1 span{display:block;white-space:nowrap}
+.sub2{margin:var(--s4) 0 0;font-size:clamp(17px,1.6vw,21px);color:rgba(255,255,255,.85)}
+.band{display:inline-block;margin:var(--s3) 0 0;padding:var(--s1) var(--s2);border:1px solid rgba(255,255,255,.6);border-radius:4px;font-size:16px;font-weight:500}
+.cta2{display:flex;gap:var(--s1);flex-wrap:wrap;margin-top:var(--s5)}
+.hero .btn{border-color:#fff;color:#fff}.hero .btn.f{background:#fff;color:var(--ink)}
+.hero .ld{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .ld:nth-child(2){animation-delay:.15s}.hero .ld:nth-child(3){animation-delay:.3s}.hero .ld:nth-child(4){animation-delay:.45s}.hero .ld:nth-child(5){animation-delay:.6s}.hero .ld:nth-child(6){animation-delay:.75s}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.scroll{position:absolute;left:50%;bottom:var(--s3);z-index:1;width:1px;height:48px;background:rgba(255,255,255,.3);overflow:hidden}
+.scroll:after{content:"";position:absolute;left:0;top:-48px;width:1px;height:48px;background:#fff;animation:drip 2s infinite}
+@keyframes drip{to{top:48px}}
+.cls .ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cls article:hover .ph img{transform:scale(1.05)}
+.info strong .n{font-variant-numeric:tabular-nums}
+
+/* 경력 줄 */
+.info{border-bottom:1px solid var(--line)}
+.info .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.info .grid>div{padding:var(--s4) var(--s3);border-left:1px solid var(--pink)}
+.info .grid>div:first-child{border-left:0;padding-left:0}
+.info .k{display:block;margin-bottom:var(--s1);font-size:13px;color:var(--sub)}
+.info strong{display:block;font-size:18px;font-weight:500;line-height:1.5}
+.info p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+
+/* 돈이 되는 이유: 상자 없이 2x2 */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s5)}
+.why article{padding-top:var(--s3);border-top:1px solid var(--ink)}
+.why p{margin:var(--s2) 0 var(--s2);color:var(--sub);font-size:15px}
+
+/* 소개 */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.name{font-size:32px}
+.role{margin:var(--s1) 0 0;color:var(--sub)}
+.cred{list-style:none;margin:var(--s4) 0 0;padding:0;border-top:1px solid var(--ink)}
+.cred li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s2);align-items:baseline;padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.cred b{font:300 28px/1 Montserrat,sans-serif;white-space:nowrap}
+.cred span{font-size:15px}
+.phil{margin:var(--s4) 0 0;font-family:'Noto Serif KR',serif;font-size:19px;line-height:1.75}
+.phil+.phil{margin-top:var(--s2);font-family:'Noto Sans KR',sans-serif;font-size:15px;color:var(--sub)}
+figure{margin:0}
+.duo{display:grid;grid-template-columns:3fr 2fr;gap:var(--s2);align-items:end}.duo figcaption{grid-column:1/-1}
+figcaption{margin-top:var(--s2);font-size:14px;color:var(--sub)}
+
+/* 클래스: 사진 격자 + 아래 글 (상자 없음) */
+.cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s3)}
+.cls .ph{aspect-ratio:4/5;overflow:hidden;background:#e9e9ed}
+.cls .ph img{width:100%;height:100%;object-fit:cover}
+.cls h3{margin-top:var(--s3)}
+.cls .sub{margin:var(--s1) 0 0;color:var(--sub);font-size:15px}
+.cls details{margin-top:var(--s3);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cls summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:var(--s2) 0;font-size:15px;font-weight:400}
+.cls summary::-webkit-details-marker{display:none}
+.cls summary:after{content:"+";font:300 22px/1 Montserrat}
+.cls details[open] summary:after{content:"−"}
+.cls details .dash{padding-bottom:var(--s2)}
+.cls .go{display:flex;align-items:center;justify-content:center;height:44px;margin-top:var(--s3);border:1px solid var(--ink);border-radius:4px;font-size:15px;font-weight:400;transition:background-color .2s,color .2s}
+.cls .go:hover{background:var(--ink);color:#fff}
+
+/* 블로그 6주 챌린지 */
+.blog{background:var(--char);color:#fff}
+.blog .ttl p{color:#C4C4CC}
+.bl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:start}
+.bl .proof figcaption{color:#C4C4CC}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid rgba(255,255,255,.3)}
+.steps li{display:grid;grid-template-columns:var(--s5) minmax(0,1fr);gap:var(--s2);padding:var(--s3) 0;border-bottom:1px solid rgba(255,255,255,.14);counter-increment:s}
+.steps li:before{content:counter(s);font:300 24px/1.3 Montserrat,sans-serif}
+.steps b{display:block;font-weight:500;font-size:17px}
+.steps span{font-size:14px;color:#C4C4CC}
+.out{margin:var(--s4) 0 0;font-size:15px;color:#C4C4CC}
+.out b{color:#fff;font-weight:500}
+.cbtn{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-top:var(--s4);padding:var(--s2) var(--s3);border-radius:4px;background:var(--pink);color:#fff;transition:background-color .2s}
+.cbtn span{font-size:14px;opacity:.85}
+.cbtn b{font-size:18px;font-weight:700}
+.cbtn:hover{background:#E04D86}
+
+/* 창업 지원 */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:f;border-top:1px solid var(--ink)}
+.flow li{padding:var(--s3) var(--s3) 0 0;counter-increment:f}
+.flow li:before{content:counter(f);display:block;margin-bottom:var(--s2);font:300 24px/1 Montserrat,sans-serif}
+.flow b{display:block;font-size:17px;font-weight:500}
+.flow p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+.care{margin-top:var(--s5);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5)}
+.care h3{margin-bottom:var(--s2);font-size:20px}
+
+/* FAQ */
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s3) 0;font-family:'Noto Serif KR',serif;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;font:300 24px/1 Montserrat}
+.faq details[open] summary:after{content:"−"}
+.faq .a{padding:0 0 var(--s3);max-width:720px;color:var(--sub);font-size:15px}
+.faq .a p{margin:0 0 var(--s1)}
+.faq ol{margin:0 0 var(--s2);padding-left:20px}.faq ol li{padding:4px 0;color:var(--ink)}
+
+/* 마지막 */
+.apply .big{max-width:760px;font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.3;letter-spacing:-.03em}
+.apply .nr{margin:var(--s3) 0 0;color:var(--sub)}
+.apply .ab{display:inline-flex;align-items:center;justify-content:center;width:280px;height:56px;margin-top:var(--s5);border:1px solid var(--pink);color:var(--pink);border-radius:4px;font-size:17px;font-weight:500;transition:background-color .2s,border-color .2s,color .2s}
+.apply .ab:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+footer{border-top:1px solid var(--line);padding:var(--s4) 0;font-size:13px;color:var(--sub)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap}
+
+/* 하단 고정 수강신청 바: 상단 수강 상담 버튼과 같은 모양 */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.dock .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:72px}
+.dock p{margin:0;font-size:14px;color:var(--sub)}
+.dock p b{font-weight:500;color:var(--ink)}
+.dock .go2{display:inline-flex;align-items:center;height:44px;padding:0 var(--s4);border:1px solid var(--pink);border-radius:4px;background:transparent;color:var(--pink);font-size:15px;font-weight:400;white-space:nowrap}
+
+@media(max-width:1000px){.gnb{gap:16px}.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--s4)}}
+@media(max-width:900px){
+ :root{--sec:64px;--gut:20px;--top:104px}
+ body{padding-bottom:68px}
+ .top .in{flex-wrap:wrap;height:auto;padding-top:12px;row-gap:4px}
+ .gnb{width:100%;order:3;display:flex;justify-content:space-between;gap:var(--s1);font-size:14px;border-top:1px solid var(--line);padding:4px 0}
+ .hero{min-height:calc(100svh - 68px);align-items:flex-end}
+ .hero .bgimg{object-position:62% 40%}
+ .hero:after{background:linear-gradient(0deg,rgba(20,18,18,.88) 0%,rgba(20,18,18,.5) 55%,rgba(20,18,18,.15) 100%)}
+ .hero h1 span{white-space:normal}
+ .duo{grid-template-columns:1fr 1fr}
+ .scroll{display:none}
+ .ttl,.two,.bl,.care,.team{grid-template-columns:1fr;gap:var(--s2)}
+ .two,.bl,.care,.team{gap:var(--s5)}
+ .info .grid{grid-template-columns:1fr 1fr}
+ .info .grid>div{padding:var(--s3) var(--s2)}
+ .info .grid>div:nth-child(odd){border-left:0;padding-left:0}
+ .info .grid>div:nth-child(-n+2){border-bottom:1px solid var(--pink)}
+ .why,.cls{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr;row-gap:0}.flow li{padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+ .cta2 .btn{flex:1 1 100%}
+ .dock .in{height:68px}.dock p{display:none}.dock .go2{flex:1;justify-content:center;height:48px}
+}
+@media(max-width:380px){.gnb{font-size:13px;gap:var(--s1)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.hero .ld{opacity:1;transform:none}h2 .num{opacity:1;transform:none}.addon .t,.open{opacity:1;transform:none}.tl .bar span{width:100%}}
+/* 담다랩 시안 경고 띠 */
+.notice{position:fixed;inset:0 0 auto;z-index:10;height:32px;display:flex;align-items:center;justify-content:center;padding:0 var(--s2);background:#1F2024;color:#fff;font-size:12px;letter-spacing:0;white-space:nowrap;overflow:hidden}
+.notice b{font-weight:500;color:#F26AAE;margin-right:6px}
+.notice .lg{display:inline}.notice .sm{display:none}
+.top{top:0!important}
+html{scroll-padding-top:var(--top)}
+.hero{padding-top:var(--top)!important}
+@media(max-width:900px){.notice .lg{display:none}.notice .sm{display:inline}}
+
+/* 손님용 추가 */
+.hero.mom{background:#FFFFFF;color:var(--ink)}
+.hero.mom:after{display:none}
+.hero.mom .bgimg{left:auto;right:0;width:46%;object-position:55% 60%}
+.hero.mom .wrap>*{max-width:40%}
+.hero.mom .mph{position:absolute;top:0;right:0;bottom:0;width:54%;overflow:hidden}.hero.mom .mph .bgimg{left:0;right:0;width:100%;height:100%}.hero.mom .mph:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}.mtx{position:absolute;z-index:1;left:50%;top:calc(50% + 52px);transform:translate(-50%,-50%);width:max-content;max-width:90%;display:flex;flex-direction:column;align-items:center;gap:var(--s3);animation:fadein 1.2s ease .4s both}.mband{margin:0;padding:var(--s1) var(--s2);border:1px solid rgba(255,255,255,.85);border-radius:4px;color:#fff;font-size:clamp(15px,1.2vw,18px);font-weight:500}.ask3{margin:0;text-align:center;color:#fff;font-size:clamp(36px,3.9vw,56px);font-weight:700;line-height:1.35;letter-spacing:-.03em;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+
+.hero.mom h1{font-size:clamp(28px,2.6vw,36px);font-weight:700;line-height:1.3;letter-spacing:-.03em}.hero.mom h1 span{display:block}
+.hero.mom .who{color:var(--sub)}.hero.mom .who b{color:var(--ink)}
+.hero.mom .sub2{color:var(--sub);font-size:clamp(17px,1.4vw,20px)}
+.hero.mom .band{border-color:var(--ink);margin:0 0 var(--s3)}.hero.mom .scroll{display:none}
+.hero .ask2{display:block;margin:0 0 var(--s2);font-size:17px;color:var(--sub)}
+.wk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.wk li{padding:var(--s3) var(--s3) var(--s3) 0}
+.wk .st{display:inline-block;margin-bottom:var(--s2);padding:4px 12px;border-radius:999px;border:1px solid var(--chip);color:var(--chip);font-size:13px}
+
+.wk b{display:block;font-size:17px;font-weight:500}
+.wk p{margin:var(--s1) 0 0;font-size:14px;color:var(--sub)}
+.wkbar{height:3px;background:var(--line);margin-top:-3px;overflow:hidden}
+.wkbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ink) 0 75%,var(--pink) 75%);transition:width 1.8s cubic-bezier(.2,.7,.2,1)}
+.w.on .wkbar span{width:100%}
+.care4{margin-top:72px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;justify-items:center}
+.care4 div{width:100%;max-width:220px;aspect-ratio:1;border:1.5px solid var(--pink);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:none}
+.care4 b{display:block;font-size:17px;font-weight:600;color:var(--ink);line-height:1.4;word-break:keep-all}
+.care4 p{margin:8px 0 0;font-size:14px;color:var(--pink);line-height:1.5;word-break:keep-all}
+@media(max-width:760px){.care4{gap:16px;margin-top:48px}.care4 div{padding:14px}.care4 b{font-size:14px}.care4 p{font-size:12px;margin-top:6px}}
+.story{margin-top:var(--s5)}
+.story figure img{border-radius:4px}
+.story h3{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,28px)}
+.story .ql{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.story .ql li{padding:var(--s4) var(--s3);background:#fff;border:1px solid var(--line);border-radius:4px}
+.story .ql q{display:block;font-family:'Noto Serif KR',serif;font-size:18px;quotes:"“" "”"}
+.story .ql span{display:block;margin-top:var(--s1);font-size:14px;color:var(--sub)}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.ba .ph{aspect-ratio:4/5;overflow:hidden;background:#e9e9ed}
+.ba .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ba figure:hover .ph img{transform:scale(1.05)}
+.ba h3{margin-top:var(--s3);font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:20px}
+.ba p{margin:var(--s2) 0 0;font-size:15px;line-height:1.7;color:var(--sub)}
+.parts{display:flex;flex-wrap:wrap;gap:var(--s1);margin:0 0 var(--s5)}.parts.on span,.on .parts span{opacity:1;transform:none}
+.parts span{font-size:13px;padding:4px 12px;border:1px solid var(--chip);color:var(--chip);border-radius:999px;font-size:15px;transition:opacity .5s,transform .5s}
+.w.on .parts span:nth-child(2){transition-delay:.1s}.parts span:nth-child(3){transition-delay:.2s}.parts span:nth-child(4){transition-delay:.3s}.parts span:nth-child(5){transition-delay:.4s}.parts span:nth-child(6){transition-delay:.5s}.parts span:nth-child(7){transition-delay:.6s}
+.parts span.pk{background:var(--pink);border-color:var(--pink);color:#fff}
+.ex{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:center}
+.ex figure img{border-radius:4px}
+.ex h3{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:22px;margin-bottom:var(--s2)}
+@media(max-width:900px){
+ .hero.mom:after{background:linear-gradient(0deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.8) 50%,rgba(255,255,255,.1) 100%)}
+ .wk,.care4{grid-template-columns:1fr 1fr}
+ .story .ql{grid-template-columns:1fr}
+ .hero.mom h1{font-size:26px}
+ .hero.mom h1 span{white-space:nowrap}
+ .hero.mom{display:block;min-height:0}
+ .hero.mom .wrap>*{max-width:none}
+ .hero.mom .bgimg{width:100%}
+ .hero.mom .bgimg{position:relative;display:block;height:52vh;object-position:60% 70%}
+.hero.mom .mph{position:relative;width:100%;height:52vh}.hero.mom .mph .bgimg{position:absolute;height:100%}.ask3{font-size:28px}.mtx{top:50%;gap:var(--s2)}.mband{font-size:14px}
+
+ .hero.mom:after{display:none}
+ .hero.mom .wrap{padding-top:var(--s4);padding-bottom:var(--s5)}
+ .hero.mom .scroll{display:none}
+ .hero.mom .who span{display:block}
+ .story,.ex{grid-template-columns:1fr}
+ .ba{grid-template-columns:1fr;row-gap:var(--s5)}
+}
+@media (prefers-reduced-motion:reduce){.parts span{opacity:1;transform:none}.wkbar span{width:100%}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s)}.rv.on{opacity:1;transform:none}@keyframes fadein{from{opacity:0}to{opacity:1}}.hero.mom .mph .bgimg{animation:kb 14s ease-out both}@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.ask3{animation:none}}
+.circ{position:relative;display:inline-block;white-space:nowrap}.circ svg{position:absolute;left:-8%;top:-10%;width:116%;height:124%;overflow:visible;pointer-events:none}.circ path{fill:none;stroke:var(--pink);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1) .3s;vector-effect:non-scaling-stroke}.ttl.on .circ path{stroke-dashoffset:0}@media (prefers-reduced-motion:reduce){.circ path{stroke-dashoffset:0}}
+.ba figure{display:flex;flex-direction:column}.ba figure .ph{order:3;margin-top:var(--s3)}.ba figure h3{order:1;margin-top:0}.ba figure p{order:2}
+.story .ql li{display:flex;flex-direction:column}.story .ql li>span{margin-bottom:var(--s3)}.qph{margin-top:auto;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#e9e9ed}.qph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.story .ql li{position:relative;padding:0;border:0;border-radius:4px;overflow:hidden;aspect-ratio:3/2;background:#e9e9ed;display:block}.story .ql li img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.story .ql li:hover img{transform:scale(1.04)}.story .ql li:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.18) 55%,rgba(0,0,0,.05) 100%)}.story .ql .qt{position:absolute;z-index:1;left:var(--s3);right:var(--s3);bottom:var(--s4);color:#fff}.story .ql .qt q{display:block;font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(20px,1.7vw,24px);line-height:1.4;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.3)}.story .ql .qt span{display:block;margin-top:var(--s2);font-size:14px;color:rgba(255,255,255,.85)}
+@media(max-width:760px){.story .ql li{aspect-ratio:3/2}}
+.rvh{margin:0 0 var(--s3);font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:20px}.rbadge{position:absolute;z-index:1;top:var(--s2);left:var(--s2);padding:4px 12px;border-radius:999px;background:var(--pink);color:#fff;font-size:13px;font-weight:500}.story .ql .qt{bottom:var(--s3)}.story .ql .qt q{font-size:clamp(17px,1.4vw,20px)}.story .ql .qt span{margin-top:var(--s1)}
+.story .ql li img{object-fit:cover}
+.story .ql{grid-template-columns:repeat(3,minmax(0,1fr))!important}.story .ql li{aspect-ratio:auto!important;display:grid!important;grid-template-columns:38% 1fr;min-height:168px;background:#fff!important;border:1px solid var(--line)!important}.story .ql li:after{display:none}.story .ql li img{position:static!important;width:100%;height:100%;object-fit:cover}.story .ql .qt{position:static!important;padding:var(--s3);color:var(--ink);display:flex;flex-direction:column;justify-content:center}.story .ql .qt q{color:var(--ink)!important;text-shadow:none!important;font-size:16px!important;line-height:1.5!important}.story .ql .qt span{color:var(--sub)!important;font-size:13px!important;margin-top:var(--s1)}@media(max-width:760px){.story .ql{grid-template-columns:1fr!important;gap:var(--s2)!important}.story .ql li{grid-template-columns:120px 1fr;min-height:136px}}
+.story .ql{grid-template-columns:1fr!important;gap:var(--s2)!important}.story .ql li{grid-template-columns:200px 1fr!important;min-height:140px!important}.story .ql .qt{padding:var(--s3) var(--s4)!important}.story .ql .qt q .ln{display:block;white-space:nowrap}.story .ql .qt q{font-size:18px!important}@media(max-width:760px){.story .ql li{grid-template-columns:96px 1fr!important;min-height:120px!important}.story .ql .qt{padding:var(--s2)!important}.story .ql .qt q{font-size:14px!important}}
+.story .ql .qt q.nq{quotes:none}.story .ql .qt q.nq:before,.story .ql .qt q.nq:after{content:none}.story .ql .qt q .ln{font-style:normal;font-size:inherit;color:inherit}
+
+/* motion pack */
+.ttl h2{clip-path:inset(0 0 100% 0);transform:translateY(28px);transition:clip-path 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.ttl p{opacity:0;transform:translateY(16px);transition:opacity .8s ease .35s,transform .8s ease .35s}.ttl.on h2{clip-path:inset(-20% -10% -20% -10%);transform:none}.ttl.on p{opacity:1;transform:none}
+.story .ql li img{transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1) var(--d,0s)}.story .ql li.on img{transform:scale(1)}
+.care4 div{position:relative}
+.ba figure img,.ex figure img{transform:scale(1.06);transition:transform 1.6s cubic-bezier(.2,.7,.2,1) var(--d,0s)}.ba figure.on img,.ex figure.on img{transform:scale(1)}
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;background:#fff}.mq .tr{display:flex;width:max-content;animation:mq 60s linear infinite}.mq span{flex:none;padding:0 32px;font-size:16px;font-weight:500;color:var(--pink);letter-spacing:-.01em;white-space:nowrap}@keyframes mq{to{transform:translateX(-50%)}}@media(max-width:760px){.mq{padding:12px 0}.mq span{font-size:15px;padding:0 18px}}
+
+.go2,.ab a,.btn{transition:background .3s,color .3s}.go2:hover{background:var(--pink);color:#fff}
+@media (prefers-reduced-motion:reduce){.ttl h2,.ttl p{clip-path:none;opacity:1;transform:none}.story .ql li img,.ba figure img,.ex figure img{transform:none}.mq .tr,.care4 div:before,.dock .go2{animation:none}}
+.rvh{position:relative;margin:0 0 32px!important;padding-top:44px;font-size:clamp(24px,2.4vw,32px)!important;font-weight:700;letter-spacing:-.03em;line-height:1.3}.rvh:before{content:"\201C";position:absolute;top:-14px;left:-4px;font-family:'Noto Serif KR',serif;font-size:88px;font-weight:700;line-height:1;color:var(--pink)}@media(max-width:760px){.rvh{padding-top:34px;margin-bottom:20px!important}.rvh:before{font-size:68px;top:-10px}}
+.story .ql li{height:150px}.story .ql li img{height:150px!important}@media(max-width:760px){.story .ql li{height:120px}.story .ql li img{height:120px!important}}
+.care4 div{position:relative}.care4 div:before{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:radial-gradient(circle at 50% 0,var(--pink) 5px,transparent 6px);animation:orbit 9s linear infinite}.care4 div:nth-child(2):before{animation-duration:11s;animation-direction:reverse}.care4 div:nth-child(3):before{animation-duration:10s}.care4 div:nth-child(4):before{animation-duration:12s;animation-direction:reverse}@keyframes orbit{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.care4 div:before{animation:none}}
+/* reduce: 진입효과는 카드 fade-up 하나만 */
+.ttl h2,.ttl p,.ttl.on h2,.ttl.on p{clip-path:none!important;opacity:1!important;transform:none!important;transition:none!important}
+.story .ql li img,.story .ql li.on img,.ba figure img,.ex figure img{transform:none!important;transition:none!important}
+.parts span{opacity:1!important;transform:none!important;transition:none!important}
+.wkbar span{width:100%!important;transition:none!important}
+.rv,.rv.on{transform:none!important}.rv{transition:opacity .6s ease var(--d,0s)!important}
+.circ path{stroke-dashoffset:0!important;transition:none!important}
+.ba figure.rv,.ex figure.rv,.ex .w>.rv,.two>figure.rv,.story .ql li.rv{opacity:1!important;transform:none!important;transition:none!important}
+html,body{overflow-x:clip;max-width:100%}.hero.mom .mph{overflow:hidden}
+.sec.apply{border-top:0!important}
+.biz{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:12px;color:var(--sub);width:100%}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap in">
+<a class="logo" href="#" aria-label="BIJOU WAXING">BIJOU <b>W</b>AXING</a>
+<nav class="gnb" aria-label="주 메뉴"><a href="#teacher">소개</a><a href="#mom" class="kick">임산부 왁싱</a><a href="#face">페이스 디자인</a><a href="#exceed">엑시드닝</a><a href="#review">후기</a></nav>
+<a class="ask" href="https://m.place.naver.com/place/1470076533/ticket" target="_blank" rel="noopener">예약하기</a>
+</div>
+</header>
+
+<main>
+<section class="hero mom">
+<div class="mph"><img class="bgimg" src="mom2.jpg" alt="출산을 앞두고 비쥬왁싱을 찾은 산모님"><div class="mtx"><p class="mband">임신 주차와 컨디션부터 확인하는 1:1 맞춤 왁싱</p><p class="ask3">“출산 전에 꼭 하고 싶은데…<br>지금 해도 될까요?”</p></div></div>
+<div class="wrap">
+<p class="who ld"><b>김포 운양동 비쥬왁싱</b></p>
+<h1 class="ld big"><span>임산부 브라질리언</span><span>왁싱 전문</span></h1>
+<p class="sub2 ld">엄마가 되는 모든 순간도,<br>충분히 아름다울 수 있도록</p>
+</div>
+<span class="scroll" aria-hidden="true"></span>
+</section>
+
+<section class="info" aria-label="비쥬왁싱 경력">
+<div class="wrap grid">
+<div><span class="k">임산부</span><strong style="color:var(--pink);font-weight:600">연 <span class="n" id="cnt2">0</span>명+ 선택</strong><p>보건복지부 임산부 코디네이터 수료</p></div>
+<div><span class="k">디자인</span><strong>0.1mm 골격 분석</strong><p>맞춤 눈썹 교정</p></div>
+<div><span class="k">숙련도</span><strong>통증 최소화</strong><p>피부 컨디션 극대화 테크닉</p></div>
+<div><span class="k">1:1</span><strong>개인별 맞춤 관리</strong><p>피부와 모질에 맞춘 1:1 케어</p></div>
+</div>
+</section>
+
+<section class="sec g" id="teacher">
+<div class="wrap">
+<div class="ttl"><h2>소개</h2><p>결과로 보여주는 섬세함,<br>피부를 이해하는 임산부 전문 왁싱.</p></div>
+<div class="two">
+<figure><img src="profile.jpg" alt="비쥬왁싱 대표원장 조은아 프로필 사진"></figure>
+<div>
+<p class="name">조은아</p>
+<p class="role">김포 비쥬왁싱 대표원장, KLEAD 소속 교육강사</p>
+<ul class="cred">
+<li><b><span id="cnt">0</span>+</b><span>연 300명+ 임산부 고객 선택<br>보건복지부 임산부 코디네이터 수료</span></li>
+<li><b>26th</b><span>IBAC 국제 바디아트 대회<br>왁싱 총괄 심사감독관장</span></li>
+<li><b>1:1</b><span>개인별 피부와 모질에 맞춘<br>1:1 맞춤 관리</span></li>
+</ul>
+<div class="sns">
+<a href="https://www.instagram.com/bijou.__.waxing/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>인스타그램 구경하기</a>
+<a href="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=%EA%B9%80%ED%8F%AC%20%EB%B9%84%EC%A5%AC%EC%99%81%EC%8B%B1" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>블로그 구경하기</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="sec" id="mom">
+<div class="wrap">
+<div class="ttl"><h2>임신 중에도,<br>나를 위한 관리는 소중하니까</h2><p>호르몬 변화로 피부가 예민해지는 시기.<br>주차별 컨디션을 먼저 살피고 진행합니다.</p></div>
+<div class="w">
+<ol class="wk">
+<li><span class="st">임신 초기</span><b>상담 먼저</b><p>태아의 주요 기관이 형성되는 시기라 불필요한 자극은 최대한 피합니다.</p></li>
+<li><span class="st">임신 중기</span><b>저자극 케어</b><p>예민해진 피부 상태를 확인하고 자극을 줄여 진행합니다.</p></li>
+<li><span class="st">임신 후기</span><b>편안한 자세</b><p>배에 무리가 가지 않도록 주차에 맞춘 자세와 충분한 휴식.</p></li>
+<li><span class="st">출산 전</span><b>위생적인 출산 준비</b><p>출산 직전까지 많은 산모님들이 선택하는 케어입니다.</p></li>
+</ol>
+<div class="wkbar"><span></span></div>
+</div>
+<div class="story" id="review"><h3 class="rvh">비쥬왁싱 실제 후기</h3><ul class="ql">
+<li><img src="mom.jpg" alt="후기 산모님 사진" loading="lazy" style="object-position:50% 85%"><div class="qt"><q class="nq"><i class="ln">“내일 출산하러 가시는 단골 산모님”</i></q><span>아가야, 엄마 조금 덜 힘들게 도와줄게</span></div></li>
+<li><img src="mom3.jpg" alt="후기 산모님 사진" loading="lazy" style="object-position:72% 50%"><div class="qt"><q class="nq"><i class="ln">“출산 전에 꼭 하고 싶은데…</i><i class="ln">지금 해도 될까요?”</i></q><span>출산을 일주일 앞두고 방문하신 고객님</span></div></li>
+<li><img src="mom2.jpg" alt="후기 산모님 사진" loading="lazy" style="object-position:50% 85%"><div class="qt"><q class="nq"><i class="ln">“2회차 임산부왁싱,</i><i class="ln">출산 전에 또 뵙겠습니다”</i></q><span>다시 찾아주신 산모님</span></div></li>
+</ul></div>
+<div class="care4">
+<div><b>임산부 맞춤<br>저자극 케어</b><p>예민한 시기의 피부를<br>먼저 확인</p></div>
+<div><b>위생적인 제품과<br>꼼꼼한 관리</b><p>월 1회 업체 정기 소독</p></div>
+<div><b>임신 주차에 맞춘 자세</b><p>배가 나와도 편안하게</p></div>
+<div><b>1:1 케어</b><p>예민한 시기에도 부담 없이</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec g" id="face">
+<div class="wrap">
+<div class="ttl"><h2>0.1mm까지 맞추는<br><span class="circ">페이스디자인<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M196 9C120 2 22 12 10 44c-10 30 64 50 152 48 84-2 132-20 130-46C290 20 248 8 170 6"/></svg></span> 왁싱</h2><p>무조건 똑같은 모양이 아니라<br>얼굴 전체의 균형에 맞춘 디자인.<br>기존 눈썹 흐름 확인, 좌우 밸런스 체크, 맞춤 설계.</p></div>
+<div class="parts"><span>눈썹</span><span>헤어라인</span><span>이마</span><span>인중</span><span>구레나룻</span><span>뒷목</span><span>남자 눈썹</span></div>
+<div class="ba">
+<figure><div class="ph"><img src="brow2.jpg" alt="맞춤 눈썹 디자인 전후"></div><h3>맞춤 눈썹 디자인</h3><p>얼굴형, 눈썹 방향, 좌우 대칭까지 고려한 디자인</p></figure>
+<figure><div class="ph"><img src="hair.jpg" alt="헤어라인 왁싱 전후"></div><h3>헤어라인 왁싱</h3><p>또렷한 이마라인, 잔털 없이 매끈하게</p></figure>
+<figure><div class="ph"><img src="nape-ba.jpg" alt="뒷목 헤어라인 왁싱 전후"></div><h3>뒷목 헤어라인 왁싱</h3><p>기존 헤어라인과 목라인에 맞춰 자연스럽게</p></figure>
+</div>
+</div>
+</section>
+
+<section class="sec" id="exceed">
+<div class="wrap">
+<div class="ttl"><h2>피부결을 다시 디자인하다,<br>엑시드닝</h2><p>무조건 강한 관리보다<br>내 피부에 맞는 섬세한 케어.</p></div>
+<div class="ex">
+<figure><img src="exceed.jpg" alt="엑시드닝 관리 전, 관리 중, 관리 후 피부결"></figure>
+<div class="w">
+<h3>이런 분께 추천합니다</h3>
+<ul class="chk"><li>거칠고 들뜬 피부결이 고민일 때</li><li>불필요한 각질 관리가 필요할 때</li><li>칙칙하고 푸석해 보이는 피부가 고민일 때</li><li>내 피부 상태에 맞는 집중 케어를 원할 때</li></ul>
+</div>
+</div>
+</div>
+</section>
+
+
+<section class="sec g" id="faq">
+<div class="wrap">
+<div class="ttl"><h2>FAQ</h2><p>예약 전에 가장 많이 묻는 질문입니다.</p></div>
+<div class="faq">
+<details open><summary>임신하면 왁싱은 무조건 안 되나요?</summary><div class="a"><p>임신 중 왁싱 자체가 무조건 금지되는 것은 아닙니다.<br>미국산부인과학회(ACOG)에서도 임신 중 원치 않는 털을 제거하는 방법으로<br>왁싱을 사용할 수 있다고 안내하고 있습니다.</p></div></details>
+<details><summary>왜 임신 초기에는 더 조심해야 하나요?</summary><div class="a"><p>임신 초기에는 태아의 주요 기관이 형성되는 시기라<br>불필요한 자극은 최대한 피하는 것이 좋습니다.<br>현재 주차와 피부 상태, 컨디션을 먼저 상담해 주세요.</p></div></details>
+<details><summary>배가 나왔는데 어떤 자세로 받나요?</summary><div class="a"><p>배에 무리가 가지 않도록 임신 주차에 맞춘 편안한 자세와<br>충분한 휴식을 고려하며 진행합니다.</p></div></details>
+<details><summary>하드왁싱은 모근까지 제거되지 않는다던데요?</summary><div class="a"><p>하드왁싱도 모근이 포함된 털을 제거할 수 있습니다.<br>실제로 얼마나 깔끔하게 제거되는지는 털의 상태와 방향,<br>제품의 특성, 테크닉에 따라 달라질 수 있습니다.</p></div></details>
+</div>
+</div>
+</section>
+
+<section class="sec apply" id="apply">
+<div class="wrap">
+<p class="big">혼자 결정하지 마시고<br>편하게 상담 주세요.</p>
+<p class="nr">현재 상태를 확인한 후 안내해 드립니다.</p>
+<a class="ab" href="https://m.place.naver.com/place/1470076533/ticket" target="_blank" rel="noopener">예약하기</a>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span><span class="logo" style="font-size:13px">BIJOU <b>W</b>AXING</span>&nbsp;&nbsp;김포 운양동</span><span>@bijou.__.waxing</span><div class="biz"><span>상호 비쥬왁싱</span><span>대표자 조은아</span><span>사업자등록번호 678-66-00449</span><span>주소 경기 김포시 김포한강1로 240, 블루동 211호</span><span>연락처 0507-1421-0551</span></div></div></footer>
+
+<div class="dock" role="region" aria-label="예약">
+<div class="wrap in">
+<p><b>임산부 브라질리언 · 페이스디자인 왁싱 전문</b>&nbsp;&nbsp;김포 운양동 비쥬왁싱</p>
+<a class="go2" href="https://m.place.naver.com/place/1470076533/ticket" target="_blank" rel="noopener">예약하기</a>
+</div>
+</div>
+
+<script>
+{
+const links=[...document.querySelectorAll('.gnb a')];
+const secs=[...document.querySelectorAll('section[id]')].filter(x=>links.some(l=>l.getAttribute('href')==='#'+x.id));
+const mark=()=>{const y=innerHeight*.4;let cur=null;secs.forEach(x=>{if(x.getBoundingClientRect().top<=y)cur=x.id});links.forEach(l=>l.classList.toggle('cur',l.getAttribute('href')==='#'+cur));};
+addEventListener('scroll',mark,{passive:true});mark();
+const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');tio.unobserve(e.target);}}),{threshold:.3});
+document.querySelectorAll('.ttl,.w').forEach(t=>tio.observe(t));
+const up=el=>{let n=0;const t=setInterval(()=>{n=Math.min(300,n+6);el.textContent=n;if(n>=300)clearInterval(t)},20);};
+const c2=document.getElementById('cnt2');if(c2)setTimeout(()=>up(c2),900);
+const rsel='.rvh,.wk li,.care4>div,.ba figure,.ex figure,.ex .w>*,.story .ql li,.cred li,.two>figure,.sns a,.faq details,.faq li,.apply h2,.apply p,.apply .ab,.info li,.info>div>*';const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rio.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});document.querySelectorAll(rsel).forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.matches(rsel));el.style.setProperty('--d',(Math.min(sib.indexOf(el),5)*0.12)+'s');el.classList.add('rv');rio.observe(el);});
+
+const cnt=document.getElementById('cnt');let done=false;
+const co=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!done){done=true;up(cnt);}},{threshold:.5});
+co.observe(cnt);
+}
+</script>
+</body>
+</html>
